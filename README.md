@@ -28,7 +28,7 @@ Sebuah game web klasik berbasis memori yang menantang pemain untuk mengingat dan
 Untuk menjalankan proyek ini di komputer lokal Anda, ikuti langkah-langkah berikut:
 Clone atau Unduh Repositori
 Jika menggunakan Git
-```git clone https://github.com/NAMA_PENGGUNA_ANDA/NAMA_REPOSITORI_ANDA.git```
+```git clone https://github.com/nursyabnii/match-color.git```
 Atau cukup unduh file ZIP dan ekstrak.
 
 Pastikan Struktur File Benar Pastikan Anda memiliki struktur folder seperti di bawah ini, terutama folder sounds untuk efek suara.
