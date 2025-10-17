@@ -6,34 +6,36 @@ body {
     min-height: 100vh;
     margin: 0;
     background-color: #1a1a2e;
-    /* Latar belakang gelap untuk efek neon */
     color: #e0e0e0;
-    /* Warna teks terang */
-    overflow: hidden;
-    /* Mencegah scroll yang tidak diinginkan */
+    overflow-x: hidden;
+    /* DIUBAH: Mencegah scroll horizontal */
+    padding: 15px;
+    /* BARU: Memberi sedikit ruang di tepi layar kecil */
+    box-sizing: border-box;
+    /* BARU: Memastikan padding tidak menambah lebar total */
 }
 
 #game-container {
     background-color: #2a2a4a;
-    /* Sedikit lebih terang dari body */
     border-radius: 20px;
-    padding: 30px;
+    padding: 20px;
+    /* DIUBAH: Sedikit dikurangi untuk layar kecil */
     box-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
-    /* Bayangan neon biru muda */
     text-align: center;
     max-width: 500px;
-    width: 90%;
+    /* Tetap, ini bagus untuk batas atas */
+    width: 100%;
+    /* DIUBAH: Mengisi ruang yang tersedia, dibatasi oleh max-width */
     position: relative;
     border: 2px solid rgba(0, 255, 255, 0.6);
 }
 
 h1 {
     color: #00ffff;
-    /* Warna judul neon */
     text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
-    /* Efek glow pada judul */
-    margin-bottom: 25px;
-    font-size: 2.5em;
+    margin-bottom: 20px;
+    font-size: 2.2em;
+    /* DIUBAH: Sedikit dikurangi sebagai dasar */
     letter-spacing: 2px;
 }
 
@@ -42,7 +44,6 @@ h1 {
     margin-bottom: 20px;
     padding: 15px;
     background-color: rgba(0, 255, 255, 0.1);
-    /* Latar belakang instruksi transparan */
     border-radius: 10px;
     border: 1px solid rgba(0, 255, 255, 0.3);
     text-align: left;
@@ -64,7 +65,8 @@ h1 {
 }
 
 #info-display {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+    /* DIUBAH */
     font-size: 1.1em;
     color: #b0e0e6;
 }
@@ -74,25 +76,43 @@ h1 {
 }
 
 #message-display {
-    font-size: 1.3em;
+    font-size: 1.2em;
+    /* DIUBAH */
     font-weight: bold;
     color: #f0f0f0;
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    min-height: 2.5em;
+    /* BARU: Memberi ruang agar layout tidak "melompat" saat teks berubah */
+    display: flex;
+    /* BARU */
+    align-items: center;
+    /* BARU */
+    justify-content: center;
+    /* BARU */
 }
 
 #game-board {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(2, 1fr);
-    gap: 20px;
-    width: 300px;
-    /* Ukuran papan game */
-    height: 300px;
-    margin: 40px auto;
+    gap: 15px;
+    /* DIUBAH */
+
+    /* --- INI BAGIAN UTAMA PERUBAHAN RESPONSIF --- */
+    width: 80vw;
+    /* DIUBAH: Lebar adalah 80% dari lebar viewport */
+    max-width: 300px;
+    /* DIUBAH: Batas lebar maksimum agar tidak terlalu besar di desktop */
+    aspect-ratio: 1 / 1;
+    /* BARU: Otomatis membuat tingginya sama dengan lebarnya (selalu persegi) */
+    /* Properti height: 300px; dihapus karena sudah diatasi aspect-ratio */
+
+    margin: 25px auto;
+    /* DIUBAH */
     background-color: #111122;
-    /* Latar belakang board sedikit lebih gelap */
     border-radius: 15px;
-    padding: 20px;
+    padding: 15px;
+    /* DIUBAH */
     box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 255, 255, 0.2);
 }
 
@@ -101,11 +121,9 @@ h1 {
     height: 100%;
     border-radius: 10px;
     cursor: not-allowed;
-    /* Default, tidak bisa diklik */
     opacity: 0.5;
     transition: all 0.2s ease-out;
     border: 2px solid transparent;
-    /* Border default transparan */
 }
 
 .color-pad.active {
@@ -118,28 +136,21 @@ h1 {
     background-color: #006400;
 }
 
-/* Darker green */
 .color-pad.red {
     background-color: #8B0000;
 }
 
-/* Darker red */
 .color-pad.yellow {
     background-color: #8B8B00;
 }
 
-/* Darker yellow */
 .color-pad.blue {
     background-color: #00008B;
 }
 
-/* Darker blue */
-
-
 /* Efek menyala (lit) */
 .color-pad.lit.green {
     background-color: #39ff14;
-    /* Neon green */
     box-shadow: 0 0 20px #39ff14, 0 0 40px #39ff14, inset 0 0 15px rgba(255, 255, 255, 0.5);
     border: 2px solid #39ff14;
     transform: scale(1.05);
@@ -147,7 +158,6 @@ h1 {
 
 .color-pad.lit.red {
     background-color: #ff073a;
-    /* Neon red */
     box-shadow: 0 0 20px #ff073a, 0 0 40px #ff073a, inset 0 0 15px rgba(255, 255, 255, 0.5);
     border: 2px solid #ff073a;
     transform: scale(1.05);
@@ -155,7 +165,6 @@ h1 {
 
 .color-pad.lit.yellow {
     background-color: #fafa37;
-    /* Neon yellow */
     box-shadow: 0 0 20px #fafa37, 0 0 40px #fafa37, inset 0 0 15px rgba(255, 255, 255, 0.5);
     border: 2px solid #fafa37;
     transform: scale(1.05);
@@ -163,21 +172,20 @@ h1 {
 
 .color-pad.lit.blue {
     background-color: #03a9f4;
-    /* Neon blue */
     box-shadow: 0 0 20px #03a9f4, 0 0 40px #03a9f4, inset 0 0 15px rgba(255, 255, 255, 0.5);
     border: 2px solid #03a9f4;
     transform: scale(1.05);
 }
 
-
 /* Tombol Mulai */
 #start-button {
     background-color: #00ffff;
-    /* Neon cyan */
     color: #1a1a2e;
     border: 2px solid #00ffff;
-    padding: 12px 30px;
-    font-size: 1.2em;
+    padding: 12px 25px;
+    /* DIUBAH */
+    font-size: 1.1em;
+    /* DIUBAH */
     font-weight: bold;
     border-radius: 10px;
     cursor: pointer;
@@ -185,7 +193,8 @@ h1 {
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-top: 20px;
+    margin-top: 15px;
+    /* DIUBAH */
 }
 
 #start-button:hover {
@@ -197,4 +206,36 @@ h1 {
 #start-button:active {
     transform: translateY(0);
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+/* --- BARU: MEDIA QUERY UNTUK LAYAR KECIL --- */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        /* Kurangi padding di layar sangat kecil */
+    }
+
+    #game-container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+        /* Kecilkan judul */
+    }
+
+    #message-display {
+        font-size: 1.1em;
+    }
+
+    #game-board {
+        gap: 10px;
+        padding: 10px;
+        margin: 20px auto;
+    }
+
+    #start-button {
+        font-size: 1em;
+        padding: 10px 20px;
+    }
 }
